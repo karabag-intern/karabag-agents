@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<!-- Vinci 1.3.0, letterhead: Hansa Automotive GmbH. Generated file: do not edit. -->
+<html lang="de" data-letterhead="hansa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Vinci 1.3.0">
+<title>Dokument</title>
+<style>
+/* Screen viewer: toolbar, page stack, zoom. Taken over unchanged from the former forms project. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #3a3a3a;
+  background: #525659;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  z-index: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.viewer-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  height: 32px;
+}
+
+.viewer-toolbar-group:not(:last-child)::after {
+  content: '';
+  width: 1px;
+  height: 24px;
+  background: #3a3a3a;
+  margin-left: 8px;
+}
+
+.viewer-btn {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #b0b0b0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  min-height: 32px;
+}
+
+.viewer-btn:hover { background: #2a2a2a; color: #fff; }
+.viewer-btn:active { background: #333; transform: scale(0.97); }
+.viewer-btn.active { background: #96172e; color: #fff; }
+.viewer-btn.active:hover { background: #b01e3a; }
+
+.viewer-btn-icon-only { width: 32px; height: 32px; padding: 0; font-size: 16px; }
+.viewer-btn svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+
+.viewer-zoom-display {
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  min-width: 60px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.viewer-page-nav { display: flex; align-items: center; gap: 4px; }
+
+.viewer-page-input {
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  padding: 6px 8px;
+  width: 40px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.viewer-page-input:focus { border-color: #96172e; }
+.viewer-page-input::-webkit-inner-spin-button,
+.viewer-page-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.viewer-page-total { color: #888; font-size: 12px; padding: 0 4px; }
+
+.viewer-shortcuts { position: relative; }
+.viewer-shortcuts-btn { color: #666; }
+.viewer-shortcuts-btn:hover { color: #fff; }
+
+.viewer-shortcuts-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #2a2a2a;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  min-width: 220px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+  z-index: 1001;
+}
+
+.viewer-shortcuts:hover .viewer-shortcuts-popup { opacity: 1; visibility: visible; transform: translateY(0); }
+.viewer-shortcuts-popup h4 { color: #fff; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; padding-bottom: 6px; border-bottom: 1px solid #3a3a3a; }
+.viewer-shortcut-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 12px; }
+.viewer-shortcut-keys { display: flex; gap: 4px; }
+.viewer-shortcut-key { background: #1a1a1a; border: 1px solid #444; border-radius: 4px; padding: 2px 6px; font-size: 11px; font-family: 'SF Mono', Monaco, monospace; color: #ccc; }
+.viewer-shortcut-label { color: #888; }
+
+.viewer-container {
+  flex: 1;
+  overflow: auto;
+  padding: 63px 20px 15px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.viewer-pages {
+  transform-origin: top center;
+  transition: transform 0.15s ease-out;
+  position: relative;
+}
+
+/*
+ * Document styles of the approved KARABAG set (approved by the owner 2026-09-22;
+ * taken over 1:1 from the former forms project, which is retired). Without
+ * the viewer part (viewer.css) and without the Franklin Gothic @font-face rules:
+ * the Hansa letterhead text is vector outlines (letterheads/hansa/text.svg).
+ * Change only together with the owner; tools/compare-approved.mjs compares
+ * against the approved pages. New blocks go into blocks.css.
+ */
+
+.page {
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.page:last-child { margin-bottom: 0; }
+
+.page-header {
+  position: absolute;
+  top: 8mm;
+  height: 10mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header-logo svg { height: 4mm; width: auto; fill: #171717; opacity: 0.75; }
+.page-header-number { font-size: 9pt; color: #999; }
+
+.page-content {
+  position: absolute;
+  overflow-y: hidden;
+}
+
+.page-content > *:first-child { margin-top: 0 !important; }
+
+.page-footer {
+  position: absolute;
+  height: 5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7pt;
+  color: #999;
+}
+
+.page-footer-left, .page-footer-right { display: flex; gap: 8px; }
+.page-footer-right { color: #aaa; }
+
+.portrait .page { width: 210mm; height: 297mm; }
+.portrait .page-header { left: 15mm; right: 15mm; }
+.portrait .page-content { top: 26mm; left: 15mm; right: 15mm; bottom: 19mm; }
+.portrait .page-footer { bottom: 6mm; left: 15mm; right: 15mm; }
+
+.portrait h1 { font-size: 22pt; font-weight: 700; color: #3a3a3a; border-bottom: 3px solid #96172e; padding-bottom: 10px; margin-bottom: 25px; }
+.portrait h2 { font-size: 16pt; font-weight: 600; color: #96172e; margin-top: 30px; margin-bottom: 12px; }
+.portrait h1 + h2, .portrait .page > h2:first-child { margin-top: 0; }
+.portrait h3 { font-size: 12pt; font-weight: 600; color: #3a3a3a; margin-top: 20px; margin-bottom: 8px; }
+.portrait p { margin: 8px 0; }
+.portrait strong { font-weight: 600; }
+.portrait ul, .portrait ol { margin: 8px 0; padding-left: 25px; }
+.portrait li { margin: 4px 0; }
+
+.portrait table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9pt; }
+.portrait th { background-color: #96172e; color: white; font-weight: 600; padding: 5px 8px; text-align: left; border: 1px solid #96172e; }
+.portrait td { padding: 4px 8px; border: 1px solid #e0e0e0; vertical-align: middle; }
+.portrait tr:nth-child(even) { background-color: #f5f5f3; }
+
+.landscape .page { width: 297mm; height: 210mm; }
+.landscape .page-header { left: 12mm; right: 12mm; }
+.landscape .page-content { top: 22mm; left: 12mm; right: 12mm; bottom: 15mm; }
+.landscape .page-footer { bottom: 5mm; left: 12mm; right: 12mm; }
+
+.landscape h1 { font-size: 24pt; font-weight: 700; color: #3a3a3a; border-bottom: 3px solid #96172e; padding-bottom: 8px; margin-bottom: 5px; }
+.landscape h2 { font-size: 14pt; font-weight: 600; color: #96172e; margin-top: 20px; margin-bottom: 10px; }
+.landscape h1 + h2, .landscape .page-content > h2:first-child { margin-top: 0; }
+.landscape h3 { font-size: 11pt; font-weight: 600; color: #3a3a3a; margin-top: 15px; margin-bottom: 6px; }
+.landscape h4 { font-size: 10pt; font-weight: 600; color: #3a3a3a; margin-top: 12px; margin-bottom: 4px; }
+.landscape p { margin: 6px 0; }
+.landscape strong { font-weight: 600; }
+.landscape ul, .landscape ol { margin: 6px 0; padding-left: 20px; }
+.landscape li { margin: 3px 0; }
+
+.landscape .subtitle { font-size: 11pt; color: #666; font-style: italic; margin-bottom: 20px; }
+.landscape .note { font-size: 8pt; color: #666; font-style: italic; margin: 1.5mm 0; }
+
+.landscape table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 8pt; }
+.landscape th { background-color: #96172e; color: white; font-weight: 600; padding: 4px 6px; text-align: left; border: 1px solid #96172e; white-space: nowrap; }
+.landscape td { padding: 2px 6px; border: 1px solid #e0e0e0; vertical-align: middle; }
+.landscape tr:nth-child(even) { background-color: #f5f5f3; }
+.landscape table.compact td, .landscape table.compact th { padding: 2px 4px; font-size: 7pt; }
+.landscape table.compact { font-size: 7pt; }
+
+/* Preis-Matrix (Umbau-Preisübersichten) */
+.landscape .price-matrix th, .landscape .price-matrix td { text-align: center; white-space: nowrap; }
+.landscape .price-matrix th.pos, .landscape .price-matrix td.pos { text-align: left; font-weight: 600; }
+.landscape .price-matrix td.pos { font-weight: 400; }
+.landscape .price-matrix .rab { color: #666; }
+.landscape .price-matrix .veh-size { font-weight: 400; opacity: 0.85; }
+.landscape .price-matrix .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.landscape .price-matrix .lp { color: #666; border-left: 1px solid #ccc; }
+.landscape .price-matrix .net { font-weight: 600; }
+.landscape .price-matrix .cell-incl { color: #96172e; font-style: italic; border-left: 1px solid #ccc; }
+.landscape .price-matrix .cell-na { color: #bbb; border-left: 1px solid #ccc; }
+.landscape .price-matrix .cell-flat { font-weight: 600; }
+.landscape .price-matrix .flat-hint { font-weight: 400; color: #999; font-style: italic; }
+.landscape .price-matrix tr.row-flat td { background-color: #f0ede9; }
+.landscape .note.legend { font-size: 7.5pt; line-height: 1.4; color: #777; border-top: 1px solid #e0e0e0; padding-top: 1mm; margin-top: 1.5mm; }
+
+/* Positionsliste (Bestellschein-Aufbauten, z. B. Koffer) */
+.landscape .price-list th, .landscape .price-list td { white-space: nowrap; }
+.landscape .price-list th.pos, .landscape .price-list td.pos { text-align: left; }
+.landscape .price-list .art { color: #666; text-align: center; }
+.landscape .price-list .preis { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.landscape .price-list th.preis { color: #fff; }
+.landscape .price-list .lp { text-align: right; color: #666; font-variant-numeric: tabular-nums; }
+.landscape .price-list .val { text-align: right; font-variant-numeric: tabular-nums; }
+.landscape .price-list .ctr { text-align: center; }
+.landscape .price-list .rab { text-align: center; color: #666; }
+
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+.text-bold { font-weight: 600 !important; }
+.text-green { color: #2e7d32 !important; }
+.text-red { color: #c62828 !important; }
+
+.field {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 2px 0;
+  margin: 0;
+  outline: none;
+  color: #3a3a3a;
+}
+
+.field::placeholder { color: #bbb; }
+.field:focus { border-bottom-color: #96172e; background: rgba(150,23,46,0.03); }
+
+.field-xs { width: 50px; }
+.field-sm { width: 80px; }
+.field-md { width: 150px; }
+.field-lg { width: 250px; }
+.field-xl { width: 100%; max-width: 300px; }
+.field-inline { margin-left: 0; width: auto; min-width: 70px; }
+.field-date { width: 72px; }
+.field-year { width: 32px; }
+.field-number { width: 26px; }
+p .field-date, p .field-year, p .field-number { text-align: center; }
+.field-bold { font-weight: 600; }
+
+.parties { margin: 12px 0 20px 0; }
+.party { margin-bottom: 15px; line-height: 1.5; }
+.party-line { display: block; margin-bottom: 1px; }
+.party-label { font-style: italic; color: #666; margin-top: 6px; }
+
+.signatures { margin-top: 25px; }
+
+.signature-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.signature-label {
+  text-align: right;
+  font-style: italic;
+  color: #666;
+  font-size: 9pt;
+  padding-right: 2px;
+  padding-bottom: 40px;
+}
+
+.signature-label:last-child { padding-bottom: 0; }
+.signature-line { display: inline-block; width: 250px; border-bottom: 1px solid #3a3a3a; }
+
+.provision-list { margin: 15px 0; }
+.provision-list li { margin: 8px 0; line-height: 1.6; }
+
+.calculation {
+  margin: 15px 0;
+  padding: 12px 15px;
+  background-color: #f8f8f8;
+  border-left: 3px solid #96172e;
+}
+
+.calculation-line { display: flex; justify-content: space-between; margin: 4px 0; }
+.calculation-line.total { border-top: 1px solid #ccc; padding-top: 8px; margin-top: 8px; font-weight: 600; }
+.calculation .formula-title { font-weight: 500; margin-bottom: 8px; }
+.calculation .formula-result { font-weight: 600; color: #96172e; margin-top: 8px; padding-top: 8px; border-top: 1px solid #ccc; }
+
+table.uniform-rows td { height: 32px; vertical-align: middle; }
+
+.vehicle-classes { display: flex; gap: 5px; margin: 8px 0 12px 0; flex-wrap: wrap; align-items: center; }
+.vehicle-classes-label { font-size: 8pt; color: #888; margin-right: 2px; }
+.vehicle-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 3px; font-size: 8pt; font-weight: 500; line-height: 1.4; }
+.vehicle-badge.included { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+.vehicle-badge.excluded { background: #f5f5f5; color: #aaa; border: 1px solid #e8e8e8; }
+.vehicle-badge.excluded span { text-decoration: line-through; }
+
+.kpi-note {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: #f9f9f9;
+  border-left: 2px solid #ccc;
+  font-size: 9pt;
+  color: #555;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.highlight-box {
+  background: #fdf2f4;
+  border: 1px solid #e8b4bc;
+  border-left: 3px solid #96172e;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 9pt;
+}
+
+blockquote, .note-box {
+  background-color: #fdf8f8;
+  border-left: 4px solid #96172e;
+  margin: 15px 0;
+  padding: 12px 15px;
+}
+
+.ascii-chart {
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 10px 15px;
+  margin: 10px 0;
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  font-size: 8pt;
+  line-height: 1.4;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.ranking-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.ranking-name { width: 120px; font-weight: 500; }
+.ranking-bar-container { flex: 1; height: 18px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+.ranking-bar-fill { height: 100%; background: linear-gradient(90deg, #96172e, #b01e3a); border-radius: 3px; transition: width 0.3s ease; }
+.ranking-value { width: 80px; text-align: right; font-weight: 600; }
+
+.progress-container { width: 100%; height: 12px; background: #e0e0e0; border-radius: 6px; overflow: hidden; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, #96172e, #b01e3a); border-radius: 6px; }
+.progress-text { font-size: 7pt; color: #666; margin-top: 2px; }
+
+.card { background: #f8f8f8; border-left: 3px solid #96172e; padding: 10px 12px; margin: 8px 0; }
+.card-value { font-size: 16pt; font-weight: 700; color: #96172e; }
+.card-text { font-size: 9pt; margin-top: 1.5mm; }
+.card-total { display: inline-block; margin-top: 1mm; padding-top: 1mm; border-top: 1px solid #ccc; font-weight: 700; color: #96172e; }
+.card-total strong { color: inherit; }
+tr.row-total td { background: #f0f0f0; }
+td.cell-plain { border: none; background: none; }
+.card-title { font-weight: 600; margin-bottom: 5px; }
+
+.two-columns { display: flex; gap: 20px; }
+.two-columns > * { flex: 1; }
+.three-columns { display: flex; gap: 15px; }
+.three-columns > * { flex: 1; }
+
+.grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: calc(100% - 2mm); }
+.grid-cell { min-height: 0; overflow: visible; display: flex; flex-direction: column; }
+.grid-cell h2 { margin-top: 0; margin-bottom: 6px; font-size: 11pt; flex-shrink: 0; }
+.grid-cell h3 { margin-top: 6px; margin-bottom: 3px; font-size: 9pt; }
+.grid-cell table { margin: 3px 0; font-size: 7pt; }
+.grid-cell table th, .grid-cell table td { padding: 2px 4px; }
+.grid-cell .ranking-bar { margin: 2px 0; }
+.grid-cell .ranking-name { width: 90px; font-size: 7.5pt; }
+.grid-cell .ranking-bar-container { height: 12px; }
+.grid-cell .ranking-value { width: 60px; font-size: 7.5pt; }
+.grid-cell .card { padding: 6px 8px; margin: 6px 0; }
+.grid-cell .card-title { font-size: 8pt; margin-bottom: 3px; }
+.grid-cell .card p { font-size: 12pt; }
+
+.comparison-box {
+  background: #f8f8f8;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 10px 15px;
+  margin: 10px 0;
+}
+
+.comparison-header {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.comparison-row {
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+  font-size: 8pt;
+}
+
+.comparison-row .old, .comparison-header .old { flex: 1; color: #888; }
+.comparison-row .arrow, .comparison-header .arrow { color: #96172e; width: 10%; text-align: center; font-weight: 600; }
+.comparison-row .new, .comparison-header .new { flex: 1; font-weight: 500; }
+
+.formula-box {
+  background: #f8f8f8;
+  border-left: 3px solid #96172e;
+  padding: 10px 15px;
+  margin: 10px 0;
+}
+
+.formula { font-weight: 600; font-size: 10pt; }
+.formula-desc { font-size: 8pt; color: #666; font-style: italic; margin-top: 4px; }
+
+.bar-chart { margin: 8px 0; }
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.bar-label { width: 100px; font-size: 8pt; font-weight: 500; }
+.bar-container { flex: 1; height: 16px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; }
+.bar-fill.positive { background: linear-gradient(90deg, #2e7d32, #43a047); }
+.bar-fill.negative { background: linear-gradient(90deg, #c62828, #e53935); }
+.bar-value { width: 140px; text-align: right; font-size: 8pt; font-weight: 500; }
+
+.change-positive { color: #2e7d32 !important; }
+.change-negative { color: #c62828 !important; }
+
+/* Letterhead: Hansa Automotive GmbH
+   Geometry mirrors the Word template "HANSA Subunternehmer Schreiben 2026" (values in pt/mm
+   taken from the Word layout; body lines follow Word's 1.5 line spacing of Arial 12pt = 20.7pt). */
+
+.portrait.letter-hansa .page-content { top: 52.52mm; left: 25mm; right: 25mm; bottom: 20mm; }
+/* Word does not kern or ligate by default; Chrome does. */
+.letter-hansa .page { font-kerning: none; font-variant-ligatures: none; overflow: hidden; }
+
+.hansa-band { position: absolute; left: -0.53mm; width: 200.24mm; background: linear-gradient(90deg, #ffffff 0%, #fefefe 12.5%, #fcfcfc 25%, #f9f9f9 37.5%, #f4f4f4 50%, #efefed 62.5%, #e7e7e5 75%, #dfdfdc 87.5%, #d5d5d1 100%); }
+.hansa-band-header { top: 10.05mm; height: 26.94mm; }
+.hansa-band-footer { top: 762.1pt; height: 18.17mm; }
+
+.hansa-header { position: absolute; top: 44.46pt; right: 25mm; text-align: right; white-space: nowrap; }
+.hansa-header-name { font-family: 'Franklin Gothic Heavy', Arial, sans-serif; font-size: 24pt; line-height: 27.22pt; color: #0070c0; }
+.hansa-sc { font-size: 19pt; line-height: 0; }
+.hansa-header-address { font-family: 'Franklin Gothic Book', Arial, sans-serif; font-size: 12pt; line-height: 13.61pt; margin-top: -0.18pt; color: #3a3a3a; }
+
+.hansa-footer { position: absolute; top: 768.52pt; right: 25mm; text-align: right; white-space: nowrap; font-family: 'Franklin Gothic Book', Arial, sans-serif; font-size: 10pt; color: #3a3a3a; }
+.hansa-footer-line { height: 12.96pt; line-height: 12.96pt; }
+
+.letter-hansa .hansa-blank,
+.letter-hansa .hansa-intro,
+.letter-hansa .hansa-row,
+.letter-hansa .hansa-signoff { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; color: #000; margin: 0; }
+.letter-hansa .hansa-blank { height: 20.7pt; }
+.portrait.letter-hansa h1 { font-family: Arial, Helvetica, sans-serif; font-size: 14pt; font-weight: 700; line-height: 16.1pt; height: 24.15pt; color: #000; border: 0; padding: 0.85pt 0 0 0; margin: 0; }
+.letter-hansa .hansa-intro { line-height: 13.68pt; height: 27.6pt; padding-top: 0.85pt; }
+.letter-hansa .hansa-row { line-height: 13.8pt; height: 20.7pt; padding-top: 0.85pt; white-space: nowrap; }
+.hansa-row-label { display: inline-block; width: 50mm; }
+.letter-hansa .hansa-field { width: 110mm; height: 13.8pt; line-height: 13.8pt; padding: 0; vertical-align: top; color: #000; }
+
+.letter-hansa .signatures.hansa-signoff { position: relative; height: 124.2pt; margin-top: 0; }
+.hansa-stamp { position: absolute; left: 356.86pt; top: 28.3pt; width: 90.52pt; height: 71pt; z-index: 0; }
+.hansa-signature { position: absolute; left: 260.55pt; top: 58.8pt; width: 74.12pt; height: 38.88pt; z-index: 2; }
+/* 0.5pt hairlines: Chrome snaps boxes to >= 1px, so draw 1px and scale it down. */
+.hansa-line { position: absolute; height: 1px; background: #000; z-index: 1; transform-origin: 0 0; transform: scaleY(0.6667); }
+.hansa-line-date { left: -0.05pt; top: 102.9pt; width: 147.3pt; }
+.hansa-line-sign { left: 249.27pt; top: 102.93pt; width: 198.26pt; transform: rotate(0.298deg) scaleY(0.6667); }
+.letter-hansa .hansa-date { position: absolute; left: 0; top: 83.65pt; width: 147pt; height: 13.8pt; line-height: 13.8pt; padding: 0; color: #000; border-bottom-color: transparent; }
+.hansa-sign-label { position: absolute; top: 104.35pt; line-height: 13.8pt; }
+.hansa-sign-label-date { left: 0; }
+.hansa-sign-label-sign { left: 248.1pt; }
+
+/* Company letterhead (CCF Centro Commerciale GmbH / KARABAG)
+   Standard frame for new forms: red band, title + subtitle, logo with address, footer with
+   management and bank details. Title/subtitle come from data-title/data-subtitle on .document-source. */
+/* Geometry (identical on every page, portrait and landscape):
+   header ends at 39 mm → content starts at 50 mm (11 mm white space);
+   footer starts at ~272 mm → content ends at 261 mm (portrait, 11 mm white space).
+   Letters start their content at 45 mm so the DIN 5008 address field sits exactly at 45 mm. */
+.letterhead .page-content { top: 50mm; left: 15mm; right: 15mm; bottom: 36mm; }
+.letterhead.letter .page-content { top: 45mm; }
+.letterhead .page { overflow: hidden; }
+
+.lh-band { position: absolute; top: 0; left: 0; right: 0; height: 2.5mm; background: linear-gradient(90deg, #6e1122 0%, #96172e 50%, #6e1122 100%); }
+.lh-title-block { position: absolute; top: 11mm; left: 15mm; max-width: 115mm; }
+.lh-subtitle { font-size: 8pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #96172e; white-space: nowrap; }
+.lh-title { display: inline-block; font-size: 20pt; font-weight: 700; line-height: 1.15; color: #3a3a3a; margin-top: 1mm; padding-bottom: 2mm; border-bottom: 3px solid #96172e; white-space: nowrap; }
+.lh-page { font-size: 8pt; color: #999; margin-top: 2mm; }
+.lh-brand { position: absolute; top: 10mm; right: 15mm; text-align: right; }
+.lh-logo { display: block; width: 40mm; height: auto; margin-left: auto; }
+.lh-address { margin-top: 2.5mm; font-size: 7pt; line-height: 1.4; color: #666; white-space: nowrap; }
+.lh-address strong { font-weight: 700; color: #3a3a3a; }
+
+.lh-footer { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; padding-top: 2mm; border-top: 1px solid #e0e0e0; font-size: 6.5pt; line-height: 1.45; color: #999; }
+.lh-footer-company { margin-bottom: 1.8mm; white-space: nowrap; }
+.lh-banks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 3mm; }
+.lh-bank strong { display: block; font-weight: 600; color: #666; }
+.lh-bank span { display: block; white-space: nowrap; }
+.lh-bank em { display: inline-block; width: 7mm; font-style: normal; color: #aaa; }
+
+/* DIN 5008 fold and punch marks on letters */
+.lh-mark { position: absolute; left: 0; height: 0; border-top: 0.5pt solid #999; }
+.lh-mark-fold1 { top: 105mm; width: 5mm; }
+.lh-mark-punch { top: 148.5mm; width: 7mm; }
+.lh-mark-fold2 { top: 210mm; width: 5mm; }
+
+/* Headings and meta line inside letterhead documents */
+.letterhead h2 { font-size: 12pt; font-weight: 700; color: #96172e; margin: 6mm 0 2mm 0; }
+.letterhead h3 { font-size: 10.5pt; font-weight: 700; color: #3a3a3a; margin: 4mm 0 1.5mm 0; }
+.letterhead .page-content > h2:first-child, .letterhead .sheet > h2:first-child, .letterhead .page-break > h2:first-child { margin-top: 0; }
+
+/* Form building blocks: section bar, label/value grid, checkboxes, text areas */
+.letterhead .sheet > * + * { margin-top: 3.5mm; }
+.letterhead .sheet > .form-section + .form-table,
+.letterhead .price-panel > .form-section + .form-table { margin-top: 0; }
+.form-section { background: #96172e; color: #fff; font-size: 8.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 1.3mm 2.5mm; }
+.form-section.panel-head { display: flex; align-items: center; min-height: 11mm; background: #3a3a3a; text-transform: none; letter-spacing: 0; line-height: 1.3; }
+
+.letterhead table.form-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; font-size: 9pt; }
+.letterhead .form-table td { height: 6.5mm; padding: 0.6mm 2.5mm; border: 1px solid #e0e0e0; vertical-align: middle; background: #fff; }
+.letterhead .form-table tr:nth-child(even) { background: transparent; }
+.letterhead .form-table td.lbl { background: #f5f5f3; color: #666; line-height: 1.25; }
+.letterhead .form-table td.lbl-top, .letterhead .form-table td.cell-top { vertical-align: top; padding-top: 2mm; }
+.form-table col.c-lbl { width: 22%; }
+.form-table col.c-lbl-wide { width: 36%; }
+
+.letterhead .form-table .field { display: block; width: 100%; height: 5.5mm; padding: 0; border-bottom: 0; font-size: 10pt; color: #3a3a3a; }
+.letterhead .form-table textarea.field { height: auto; padding: 1mm 0; line-height: 1.4; resize: none; font-family: inherit; }
+.letterhead .form-table textarea.area-2 { height: 11mm; }
+.letterhead .form-table textarea.area-3 { height: 15mm; }
+.letterhead .form-table textarea.area-5 { height: 24mm; }
+.letterhead .form-table textarea.area-7 { height: 34mm; }
+.letterhead .form-table textarea.area-12 { height: 64mm; }
+.letterhead .form-table .field:focus { background: rgba(150,23,46,0.04); }
+
+.checks { display: flex; align-items: center; gap: 3mm; white-space: nowrap; }
+.check { display: inline-flex; align-items: center; gap: 1.2mm; color: #3a3a3a; cursor: pointer; }
+.field-check, .check-box {
+  -webkit-appearance: none; appearance: none; display: inline-block; flex-shrink: 0;
+  width: 3.6mm; height: 3.6mm; margin: 0; border: 1px solid #999; border-radius: 0.6mm; background: #fff center / 75% no-repeat;
+}
+.field-check { cursor: pointer; }
+.field-check:focus { outline: none; border-color: #96172e; }
+.field-check:checked, .check-box.is-checked {
+  border-color: #3a3a3a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%233a3a3a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.letterhead .form-note { margin: 0; margin-top: 3mm; font-size: 9pt; }
+.letterhead .form-footnote { margin: 0; margin-top: 2mm; font-size: 7.5pt; color: #666; }
+.letterhead .form-declaration { margin: 0; margin-top: 5mm; font-size: 9pt; line-height: 1.55; text-align: justify; hyphens: auto; }
+
+/* Letter-style forms (salutation, running text, closing) on the letterhead */
+.letterhead .letter-sheet p { margin: 0; margin-top: 3.5mm; font-size: 10pt; line-height: 1.5; }
+.letterhead .letter-sheet > p:first-child { margin-top: 6mm; }
+.letterhead .letter-sheet .form-section { margin-top: 6mm; }
+.letterhead .letter-sheet .letter-gap { margin-top: 12mm; }
+.letterhead .letter-sheet .letter-closing { margin-top: 6mm; }
+.letterhead .letter-sheet .letter-sender { margin-top: 6mm; }
+
+/* Business letters on the letterhead (DIN 5008 form B): address window left, info block right */
+/* DIN 5008 form B: address field 85 x 45 mm at 20 mm / 45 mm (17.7 mm note zone + 27.3 mm address zone),
+   information block from 125 mm / 50 mm, subject at ~98.5 mm. */
+.letter-head { display: flex; justify-content: space-between; height: 45mm; }
+.letter-address { width: 85mm; height: 45mm; margin-left: 5mm; overflow: hidden; }
+.letter-notes { height: 17.7mm; display: flex; flex-direction: column; }
+.letter-return { font-size: 6.5pt; line-height: 1.3; color: #666; padding-bottom: 0.6mm; border-bottom: 0.5px solid #ccc; white-space: nowrap; }
+.letter-dispatch { margin-top: auto; padding-bottom: 1mm; font-size: 8pt; font-weight: 600; line-height: 1.3; color: #3a3a3a; }
+.letter-recipient { height: 27.3mm; font-size: 10pt; line-height: 1.35; color: #3a3a3a; }
+.letter-recipient .field { display: block; width: 100%; height: 4.75mm; padding: 0; font-size: 10pt; }
+.letter-info { width: 70mm; margin-top: 5mm; font-size: 8.5pt; color: #666; }
+.letter-info-row { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 1.2mm; }
+.letter-info-row > span:first-child { width: 25mm; flex-shrink: 0; }
+.letter-info .field { flex: 1; min-width: 0; font-size: 8.5pt; padding: 0; color: #3a3a3a; }
+.letterhead .letter-sheet p.letter-subject { margin-top: 6mm; font-size: 11pt; font-weight: 700; color: #3a3a3a; }
+.letterhead .letter-sheet .letter-head + p.letter-subject { margin-top: 8.5mm; }
+.letterhead .letter-sheet .letter-inline .field { display: inline-block; width: 60mm; }
+/* Standard letter sign-off: closing, signature space, CCF signature line (same element as in forms) */
+.letterhead .letter-sheet .letter-signoff { margin-top: 6mm; }
+.letterhead .letter-sheet .letter-signoff p { margin-top: 0; }
+.letterhead .letter-sheet .letter-signoff .sig-row { margin-top: 14mm; }
+.letterhead .letter-sheet .letter-enclosures { margin-top: 5mm; font-size: 9pt; color: #666; }
+.letterhead .letter-sheet > .form-table { margin-top: 3mm; }
+.letterhead .letter-sheet > .form-section + .form-table { margin-top: 0; }
+
+/* Underlined full-width field with a small caption beneath (official declarations, certificates) */
+.caption-field { margin-top: 5mm; }
+/* The line sits on the caption: empty fields lose their own border in print. */
+.letterhead .caption-field .field { display: block; width: 100%; max-width: none; border-bottom: 0; font-size: 10pt; padding: 1mm 0 0.5mm 0; }
+.caption-field .caption { font-size: 7pt; color: #666; margin-top: 0; padding-top: 0.8mm; border-top: 1px solid #3a3a3a; line-height: 1.3; }
+.caption-row { display: flex; gap: 8mm; }
+.caption-row > .caption-field { flex: 1; }
+
+.price-panels { display: flex; gap: 6mm; align-items: flex-start; }
+.price-panel { flex: 1; }
+
+/* Signatures: one row per signing party = "Ort, Datum" + "Unterschrift <Rolle>" */
+.form-signatures { page-break-inside: avoid; }
+.letterhead .form-signatures { margin-top: 14mm; }
+.sig-row { display: flex; align-items: flex-end; gap: 10mm; }
+.sig-row + .sig-row { margin-top: 14mm; }
+.sig { flex: 1; }
+.sig.sig-place { flex: 0 0 62mm; }
+.sig-row.sig-single .sig { flex: 0 0 80mm; }
+.sig-fields { display: flex; align-items: baseline; gap: 0; padding-bottom: 0.5mm; border-bottom: 1px solid #3a3a3a; }
+.sig-fields > span { margin-right: 1.5mm; }
+.letterhead .sig-fields .field { border-bottom: 0; font-size: 10pt; padding: 0; }
+.letterhead .sig-fields .field-md { width: 34mm; }
+.letterhead .sig-fields .field-date { width: 24mm; }
+.sig-line { border-bottom: 1px solid #3a3a3a; }
+.sig-label { margin-top: 1mm; font-size: 8pt; color: #666; }
+
+.document-source { display: none; }
+
+@page { margin: 0; }
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: #fff !important;
+    overflow: visible;
+  }
+
+  body { display: block; }
+  .viewer-toolbar { display: none !important; }
+
+  .viewer-container {
+    padding: 0 !important;
+    margin: 0;
+    overflow: visible !important;
+    display: block !important;
+    height: auto;
+  }
+
+  .viewer-pages {
+    zoom: 1 !important;
+    transform: none !important;
+  }
+
+  .page {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    page-break-inside: avoid;
+    position: relative !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  .page:last-child { page-break-after: auto; }
+
+  h2, h3, h4 { page-break-after: avoid; }
+  table { page-break-inside: avoid; }
+  .signatures { page-break-inside: avoid; }
+
+  .field {
+    border: none !important;
+    border-bottom: none !important;
+  }
+  .field::placeholder { color: transparent !important; }
+
+  .portrait, .portrait .viewer-container, .portrait .viewer-pages { width: 210mm; }
+  .portrait .page { width: 210mm !important; height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important; }
+  .portrait .page-header { position: absolute !important; top: 8mm !important; left: 15mm !important; right: 15mm !important; height: 10mm !important; }
+  .portrait .page-content { position: absolute !important; top: 26mm !important; left: 15mm !important; right: 15mm !important; bottom: 19mm !important; overflow: hidden !important; }
+  .portrait .page-content > *:first-child { margin-top: 0 !important; }
+  .portrait .page-footer { position: absolute !important; bottom: 6mm !important; left: 15mm !important; right: 15mm !important; height: 5mm !important; }
+
+  .landscape, .landscape .viewer-container, .landscape .viewer-pages { width: 297mm; }
+  .landscape .page { width: 297mm !important; height: 210mm !important; min-height: 210mm !important; max-height: 210mm !important; }
+  .landscape .page-header { position: absolute !important; top: 8mm !important; left: 12mm !important; right: 12mm !important; height: 10mm !important; }
+  .landscape .page-content { position: absolute !important; top: 22mm !important; left: 12mm !important; right: 12mm !important; bottom: 15mm !important; overflow: hidden !important; }
+  .landscape .page-content > *:first-child { margin-top: 0 !important; }
+  .landscape .page-footer { position: absolute !important; bottom: 5mm !important; left: 12mm !important; right: 12mm !important; height: 5mm !important; }
+
+  .portrait.letter-hansa .page-content { top: 52.52mm !important; left: 25mm !important; right: 25mm !important; bottom: 20mm !important; }
+  .portrait.letterhead .page-content, .landscape.letterhead .page-content { top: 50mm !important; left: 15mm !important; right: 15mm !important; bottom: 36mm !important; }
+  .portrait.letterhead.letter .page-content { top: 45mm !important; }
+}
+
+/* Building blocks added after the owner approval of 2026-09-22 (karabag.css
+   stays 1:1). Each one extends the approved design without changing it. */
+
+/* Form grid with three label/value pairs per row:
+   <colgroup><col class="c-lbl-narrow"><col><col class="c-lbl-narrow"><col><col class="c-lbl-narrow"><col></colgroup>
+   Labels fit about 13 characters at 9 pt (e.g. "Km-Stand", "Uhrzeit"). */
+.form-table col.c-lbl-narrow { width: 14%; }
+
+/* ---------- Form controls (0.3.0) ----------
+   One visual language for everything that is not a plain text field:
+   1 px grey outline at rest, brand red when chosen. Every shape here is
+   redrawn by pdf-export.js (box, check mark, dot, chevron, cells), so the
+   PDF matches the screen. Sizes stay at 3.6 mm: row heights do not change. */
+
+/* Checkbox: rounded square; ticked = red fill with a white check mark. */
+.field-check, .check-box {
+  width: 3.6mm; height: 3.6mm; border: 1px solid #a6a6a6; border-radius: 0.8mm;
+  background: #fff center / 80% no-repeat;
+}
+.field-check:hover { border-color: #96172e; }
+.field-check:focus { outline: none; }
+.field-check:focus-visible, .field-radio:focus-visible { box-shadow: 0 0 0 2px rgba(150,23,46,0.22); }
+.field-check:checked, .check-box.is-checked {
+  border-color: #96172e;
+  background-color: #96172e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.2 5.3l1.9 1.9 3.8-4.2' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Radio button (one choice of a group): circle; chosen = red ring with a red dot.
+   <label class="check"><input type="radio" class="field-radio" data-label="Zahlungsart" value="Barzahlung">Barzahlung</label> */
+.field-radio {
+  -webkit-appearance: none; appearance: none; display: inline-block; flex-shrink: 0; cursor: pointer;
+  width: 3.6mm; height: 3.6mm; margin: 0; border: 1px solid #a6a6a6; border-radius: 50%;
+  background: #fff;
+}
+.field-radio:hover { border-color: #96172e; }
+.field-radio:focus { outline: none; }
+.field-radio:checked { border-color: #96172e; background: radial-gradient(circle, #96172e 0 0.85mm, #fff 0.9mm); }
+.check { gap: 1.5mm; }
+.checks { gap: 4mm; }
+/* Choices stacked instead of side by side. */
+.checks.checks-stack { flex-direction: column; align-items: flex-start; gap: 1.5mm; }
+.checks.checks-wrap { flex-wrap: wrap; row-gap: 1.5mm; white-space: normal; }
+
+/* Dropdown: a field with a chevron; the empty choice shows its hint in grey.
+   <select class="field field-select" data-label="Zahlungsart"><option>Barzahlung</option>…</select> */
+select.field-select {
+  -webkit-appearance: none; appearance: none; cursor: pointer; font-family: inherit;
+  border-radius: 0; padding-right: 5mm; text-overflow: ellipsis;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.6l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.6mm center / 2.6mm 2.6mm no-repeat;
+}
+select.field-select.is-empty, .letterhead .form-table select.field-select.is-empty { color: #bbb; }
+select.field-select option { color: #3a3a3a; }
+.letterhead .form-table select.field-select { line-height: 5.5mm; }
+
+/* Comb field (one box per character, e.g. FIN, IBAN, PLZ): the runtime draws
+   the cells from maxlength; the input on top only carries caret and value.
+   <input type="text" class="field field-comb" maxlength="17" data-label="Fahrgestellnummer" placeholder="ZFA25000002N47811"> */
+.comb { position: relative; display: inline-block; vertical-align: middle; height: 4.8mm; }
+.letterhead .form-table .comb { display: block; margin: 0.35mm 0; }
+.comb-cells { position: absolute; inset: 0; display: flex; }
+.comb-cell {
+  flex: 0 0 4.4mm; height: 100%; border: 1px solid #cfcfcf; border-left-width: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 10pt; color: #3a3a3a; background: #fff;
+}
+.comb-cell:first-child { border-left-width: 1px; border-radius: 0.6mm 0 0 0.6mm; }
+.comb-cell:last-child { border-radius: 0 0.6mm 0.6mm 0; }
+.comb-cell.is-placeholder { color: #bbb; }
+.comb-cell.is-caret { box-shadow: inset 0 0 0 1px #96172e; }
+input.field.field-comb, .letterhead .form-table input.field.field-comb {
+  position: absolute; left: 0; top: 0; height: 100%; width: calc(100% + 4.4mm); display: block;
+  padding: 0 0 0 calc((4.4mm - 0.6em) / 2); border: 0; background: transparent; color: transparent; caret-color: #3a3a3a;
+  font-family: 'Courier New', Courier, monospace; font-size: 10pt; letter-spacing: calc(4.4mm - 0.6em);
+}
+input.field.field-comb::placeholder { color: transparent; }
+input.field.field-comb:focus { background: transparent; }
+
+/* Field with a unit or currency after it.
+   <span class="unit-field"><input type="text" class="field text-right" …><span class="unit">€</span></span> */
+.unit-field { display: inline-flex; align-items: baseline; gap: 1.2mm; }
+.unit-field .unit { color: #888; white-space: nowrap; }
+.letterhead .form-table .unit-field { display: flex; align-items: center; }
+.letterhead .form-table .unit-field .field { flex: 1; min-width: 0; }
+@media print {
+  .comb-cell.is-placeholder, select.field-select.is-empty, .letterhead .form-table select.field-select.is-empty { color: transparent !important; }
+  .comb-cell.is-caret { box-shadow: none; }
+}
+
+/* Text that does not fit even at the smallest size: marked on screen only
+   (the PDF button names the field and exports nothing). */
+.field.is-overflow { outline: 1.5px solid #c62828; outline-offset: 1px; }
+@media print { .field.is-overflow { outline: none; } }
+
+/* Explicit editable-template contract, inherited by every text field. */
+body[data-pdf-mode="template"] { --kf-field-size: 10pt; }
+body[data-pdf-mode="template"][data-field-profile="compact"] { --kf-field-size: 7pt; }
+body[data-pdf-mode="template"] .field,
+body[data-pdf-mode="template"] .comb-cell {
+  font-size: var(--kf-field-size) !important;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body.no-underlines .field, body.no-underlines .lh-title,
+body.no-underlines h1 { border-bottom: 0 !important; text-decoration: none; }
+body[data-pdf-mode="template"] textarea.area-rest {
+  display: block; width: 100%; min-height: 12mm; height: 12mm;
+  padding: 1mm; box-sizing: border-box; line-height: 1.35;
+  border: 1px solid #e0e0e0 !important; resize: none;
+}
+
+/* Engine additions on top of karabag.css: letterhead layer, split
+   continuations, warnings box. Nothing here changes the approved look. */
+
+.kf-letterhead { position: absolute; inset: 0; pointer-events: none; }
+.kf-letterhead > * { pointer-events: none; }
+
+/* Continuation of a paragraph, list or table split across pages. */
+.kf-continued { margin-top: 0 !important; }
+
+.kf-warnings {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(720px, calc(100vw - 32px));
+  background: #fff4e5;
+  color: #5c3b00;
+  border: 1px solid #f0c36d;
+  border-radius: 6px;
+  padding: 10px 36px 10px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  z-index: 1002;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.kf-warnings strong { display: block; margin-bottom: 4px; }
+.kf-warnings ul { margin: 0; padding-left: 18px; }
+.kf-warnings button { position: absolute; top: 6px; right: 8px; background: none; border: 0; font-size: 16px; cursor: pointer; color: inherit; }
+@media print { .kf-warnings { display: none !important; } }
+
+/* Hansa letterhead: bands and body rules are in karabag.css (.hansa-*), approved
+   2026-09-22. Company name, address and legal lines are vector outlines of the
+   Word template's Franklin Gothic text (text.svg, tools/hansa-outlines.mjs). */
+.lh-hansa-text { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; }
+
+</style>
+<!-- kf:letterhead -->
+</head>

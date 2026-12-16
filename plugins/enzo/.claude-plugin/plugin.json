@@ -1,0 +1,8 @@
+{
+  "name": "enzo",
+  "version": "1.2.1",
+  "description": "Verkauf: inseriert Fahrzeuge auf mobile.de, prüft Arbeiten, Kosten und Einkauf in Suite, FilaksPlus und ELO, füllt das Händlerformular im eingebauten Browser aus und schreibt die Teams-Nachricht für den Verkauf. Preis und Veröffentlichung bleiben beim Nutzer.",
+  "author": {
+    "name": "KARABAG"
+  }
+}

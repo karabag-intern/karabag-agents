@@ -1,0 +1,14 @@
+{
+  "description": "Atlas: company rules and start check, the topic map with each request, and saving the folder karabag-ai",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/scripts/ai.mjs\" start codex", "timeout": 30, "additionalContextLimit": 16000 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/scripts/ai.mjs\" prompt codex", "timeout": 30, "additionalContextLimit": 16000 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/scripts/ai.mjs\" stop codex", "timeout": 60 }] }
+    ]
+  }
+}

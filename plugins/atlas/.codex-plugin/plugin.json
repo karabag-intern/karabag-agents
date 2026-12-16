@@ -1,0 +1,15 @@
+{
+  "name": "atlas",
+  "version": "3.2.0",
+  "description": "Verwaltung: prüft, ob alles bereit ist, richtet den Ordner karabag-ai ein und hält ihn in Ordnung, bringt die Firmenregeln mit, legt Ergebnisse dort ab und sichert sie, und nimmt Meldungen zu allen Agenten entgegen.",
+  "author": {
+    "name": "KARABAG"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Atlas",
+    "developerName": "KARABAG",
+    "category": "Productivity"
+  },
+  "hooks": "./hooks/codex.json"
+}

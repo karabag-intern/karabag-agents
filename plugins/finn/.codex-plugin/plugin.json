@@ -1,0 +1,14 @@
+{
+  "name": "finn",
+  "version": "0.8.0",
+  "description": "Finanzbuchhaltung: bucht freigegebene Eingangsrechnungen aus ELO als offenen Stapel nach DATEV und stimmt Verrechnungskonten ab, im Gespräch und erst nach deinem Ja.",
+  "author": {
+    "name": "KARABAG"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Finn",
+    "developerName": "KARABAG",
+    "category": "Productivity"
+  }
+}

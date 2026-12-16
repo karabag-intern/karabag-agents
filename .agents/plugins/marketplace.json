@@ -1,0 +1,56 @@
+{
+  "name": "karabag-agents",
+  "interface": {
+    "displayName": "KARABAG"
+  },
+  "plugins": [
+    {
+      "name": "atlas",
+      "source": {
+        "source": "local",
+        "path": "./plugins/atlas"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "finn",
+      "source": {
+        "source": "local",
+        "path": "./plugins/finn"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "vinci",
+      "source": {
+        "source": "local",
+        "path": "./plugins/vinci"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "enzo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/enzo"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

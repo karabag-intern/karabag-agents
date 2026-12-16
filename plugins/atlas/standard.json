@@ -1,0 +1,218 @@
+{
+  "$comment": "The one KARABAG list: the programs every computer has (developer: only where ~/karabag-ai/Software holds a repo), the agents (id = folder under agents/, version = their plugin's version, raised with every change of its files (pnpm agents:build checks), commands = their capabilities, tools = the Flows tools the admin button grants with the agent, audience \"alle\" or a department), the downloads in the Flows area \"Agenten\" and the connectors. Read by Atlas (readiness), the setup lines, Flows (agents, grants, marketplace, area \"Agenten\") and the agents check.",
+  "programs": {
+    "fix": "Führe die Einrichtungszeile aus dem Bereich „Agenten“ in Karabag Flows noch einmal aus.",
+    "items": [
+      {
+        "name": "Claude Desktop",
+        "app": {
+          "win": "%APPDATA%/Claude",
+          "mac": "/Applications/Claude.app"
+        },
+        "winget": "Anthropic.Claude",
+        "cask": "claude",
+        "selfUpdating": true
+      },
+      {
+        "name": "Claude Code",
+        "bin": "claude",
+        "min": "0",
+        "winget": "Anthropic.ClaudeCode",
+        "cask": "claude-code"
+      },
+      {
+        "name": "Node.js",
+        "bin": "node",
+        "min": "22.13.0",
+        "winget": "OpenJS.NodeJS.LTS",
+        "brew": "node"
+      },
+      {
+        "name": "Git",
+        "bin": "git",
+        "min": "2.40",
+        "winget": "Git.Git",
+        "brew": "git"
+      },
+      {
+        "name": "Python",
+        "bin": {
+          "win": "python",
+          "mac": "python3"
+        },
+        "min": "3.10",
+        "winget": "Python.PythonInstallManager",
+        "brew": "python"
+      },
+      {
+        "name": "FFmpeg",
+        "bin": "ffmpeg",
+        "args": [
+          "-version"
+        ],
+        "min": "0",
+        "winget": "Gyan.FFmpeg",
+        "brew": "ffmpeg"
+      },
+      {
+        "name": "GitHub CLI",
+        "bin": "gh",
+        "min": "2.40",
+        "winget": "GitHub.cli",
+        "brew": "gh",
+        "developer": true
+      },
+      {
+        "name": "pnpm",
+        "bin": "pnpm",
+        "min": "9",
+        "winget": "pnpm.pnpm",
+        "brew": "pnpm",
+        "developer": true
+      },
+      {
+        "name": "uv",
+        "bin": "uv",
+        "min": "0",
+        "winget": "astral-sh.uv",
+        "brew": "uv",
+        "developer": true
+      }
+    ]
+  },
+  "agents": {
+    "fix": "Naim Karabag gibt den Agenten in Karabag Flows frei; die Freigabe wirkt in der nächsten neuen Sitzung. Installiert wird er auf claude.ai unter Anpassungen → Plugins aus dem Marktplatz karabag-intern/karabag-agents.",
+    "items": [
+      {
+        "id": "atlas",
+        "name": "Atlas",
+        "version": "3.2.0",
+        "role": "Verwaltung: prüft, ob alles bereit ist, richtet den Ordner karabag-ai ein und hält ihn in Ordnung, bringt die Firmenregeln mit, legt Ergebnisse dort ab und sichert sie, und nimmt Meldungen zu allen Agenten entgegen.",
+        "audience": "alle",
+        "commands": [
+          {
+            "name": "inspektion",
+            "purpose": "Bringt alles in Ordnung: prüft, ob Computer und Agenten bereit sind, richtet den Ordner karabag-ai ein oder zieht ihn um und räumt ihn auf."
+          },
+          {
+            "name": "melden",
+            "purpose": "Schickt Rückmeldungen, Fehler und Wünsche zu jedem Agenten an die Entwicklung."
+          }
+        ],
+        "tools": []
+      },
+      {
+        "id": "finn",
+        "name": "Finn",
+        "version": "0.8.0",
+        "role": "Finanzbuchhaltung: bucht freigegebene Eingangsrechnungen aus ELO als offenen Stapel nach DATEV und stimmt Verrechnungskonten ab, im Gespräch und erst nach deinem Ja.",
+        "audience": "Buchhaltung",
+        "commands": [
+          {
+            "name": "eingangsrechnungen",
+            "purpose": "Bucht freigegebene Eingangsrechnungen aus ELO nach DATEV, je Rechnung ein Vorschlag mit Begründung."
+          },
+          {
+            "name": "kontenabstimmung",
+            "purpose": "Stimmt Verrechnungskonten ab und vergleicht bei CCF die Verkaufshilfen je Fahrzeug mit dem Sales Bonus Tracker."
+          },
+          {
+            "name": "wissen",
+            "purpose": "Zeigt und ändert FINNs Buchungswissen in einfachen Sätzen."
+          }
+        ],
+        "tools": [
+          "sql_query",
+          "elo_search",
+          "elo_read",
+          "elo_feed",
+          "elo_download",
+          "datev_request",
+          "datev_result",
+          "wissen_lesen",
+          "wissen_aendern",
+          "konto_abstimmen",
+          "buchen_pruefen",
+          "buchen"
+        ]
+      },
+      {
+        "id": "vinci",
+        "name": "Vinci",
+        "version": "1.3.0",
+        "role": "Inhalte und Produktion: Dokumente und Formulare auf dem Briefkopf von CCF oder Hansa, animierte Präsentationen und Videos mit Stimme, Untertiteln und Musik, auch Anleitungen aus echter Software. Jedes Ergebnis ist eine HTML-Datei für jeden Browser, ohne Installation.",
+        "audience": "alle",
+        "commands": [
+          {
+            "name": "formular",
+            "purpose": "Erstellt ein Dokument, Formular oder Schreiben auf dem Briefkopf von CCF oder Hansa mit ausfüllbarem PDF."
+          },
+          {
+            "name": "praesentation",
+            "purpose": "Erstellt eine animierte Präsentation zum Vortragen, mit PDF, Handout und Video auf Knopfdruck."
+          },
+          {
+            "name": "video",
+            "purpose": "Erstellt ein Video mit Stimme, Untertiteln und Musik oder eine Anleitung aus echter Software."
+          }
+        ],
+        "tools": []
+      },
+      {
+        "id": "enzo",
+        "name": "Enzo",
+        "version": "1.2.1",
+        "role": "Verkauf: inseriert Fahrzeuge auf mobile.de, prüft Arbeiten, Kosten und Einkauf in Suite, FilaksPlus und ELO, füllt das Händlerformular im eingebauten Browser aus und schreibt die Teams-Nachricht für den Verkauf. Preis und Veröffentlichung bleiben beim Nutzer.",
+        "audience": "Verkauf",
+        "commands": [
+          {
+            "name": "mobile-inserat",
+            "purpose": "Bereitet ein Fahrzeug für mobile.de vor, füllt das Formular aus und schreibt die Teams-Nachricht."
+          }
+        ],
+        "tools": [
+          "sql_list_databases",
+          "sql_list_tables",
+          "sql_describe_table",
+          "sql_search_tables",
+          "sql_query",
+          "elo_describe",
+          "elo_search",
+          "elo_read",
+          "elo_feed"
+        ]
+      }
+    ]
+  },
+  "downloads": {
+    "items": [
+      {
+        "id": "recorder",
+        "name": "Prozessrekorder",
+        "repo": "karabag-intern/karabag-recorder",
+        "asset": "karabag-recorder-*.zip"
+      }
+    ]
+  },
+  "connectors": {
+    "fix": "In Claude unter Anpassungen → Konnektoren neu anmelden. Hilft das nicht, fehlt die Freigabe: Naim Karabag.",
+    "items": [
+      {
+        "name": "Microsoft 365",
+        "probe": [
+          "outlook_email_search"
+        ]
+      },
+      {
+        "name": "Karabag Flows",
+        "probe": [
+          "agent_anleitung"
+        ],
+        "url": "https://karabag-flows.vercel.app/api/mcp"
+      }
+    ]
+  },
+  "folder": {
+    "fix": "Claude bringt den Ordner in Ordnung (/atlas:inspektion)."
+  }
+}

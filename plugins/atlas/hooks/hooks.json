@@ -1,0 +1,17 @@
+{
+  "description": "Atlas: company rules and start check, the topic map with each request, a filing check after each answer, and saving the folder karabag-ai",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/ai.mjs\" start claude", "timeout": 30 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/ai.mjs\" prompt claude", "timeout": 30 }] }
+    ],
+    "Stop": [
+      { "hooks": [
+        { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/ai.mjs\" stop claude", "timeout": 60 },
+        { "type": "prompt", "timeout": 30, "prompt": "KARABAG-Ablageprüfung. Eingabe: $ARGUMENTS\n\nAntworte {\"ok\": true}, wenn stop_hook_active true ist, wenn cwd mit / beginnt, aber nicht mit /Users/ oder /Volumes/ (Cloud-Sitzung ohne den Ordner), wenn last_assistant_message mit „🔒“ beginnt oder wenn die Antwort sagt, wo etwas abgelegt oder eingetragen wurde. Sonst prüfe last_assistant_message: Ist in dieser Runde eine künftig geltende geschäftliche Festlegung entstanden, also eine Entscheidung, Zuordnung, Korrektur oder Freigabe (z. B. „die Prämien sind Kickback 2025“, „ab November Müller statt Meier“)? Dann antworte {\"ok\": false, \"reason\": \"<die Festlegung in einem Satz> steht noch nicht im Ordner karabag-ai. Trag sie in die Übersicht.md des passenden Themas oder Vorgangs (in der alten Struktur README.md) unter Entscheidungen ein und sag in einer Zeile, wo sie steht.\"}. Code-, Technik- und Repo-Entscheidungen, reine Auskünfte, Rechnungen, Entwürfe und Fragen: {\"ok\": true}." }
+      ] }
+    ]
+  }
+}

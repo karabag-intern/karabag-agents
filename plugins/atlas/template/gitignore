@@ -1,0 +1,14 @@
+# Repos keep their own history.
+/Software/
+# Derived or packed files: regenerable or too large for the history.
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+# Temporary and system files.
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

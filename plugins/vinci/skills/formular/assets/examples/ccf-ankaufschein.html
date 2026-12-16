@@ -1,0 +1,55 @@
+<body class="portrait" data-title="Ankaufschein" data-category="Sales">
+<div class="document-source">
+<div class="sheet">
+  <div class="form-section">Verkäufer</div>
+  <table class="form-table">
+    <colgroup><col class="c-lbl"><col><col class="c-lbl"><col></colgroup>
+    <tr><td class="lbl">Firma / Name</td><td colspan="3"><input type="text" class="field" data-label="Verkäufer Name" data-group="Verkäufer" placeholder="Elbe Kühllogistik GmbH"></td></tr>
+    <tr><td class="lbl">Anschrift</td><td colspan="3"><input type="text" class="field" data-label="Verkäufer Anschrift" data-group="Verkäufer" placeholder="Billstraße 118, 20539 Hamburg"></td></tr>
+    <tr><td class="lbl">Verkäufer ist</td><td colspan="3"><div class="checks"><label class="check"><input type="radio" class="field-radio" data-label="Verkäufer ist" data-group="Verkäufer" value="Unternehmer">Unternehmer</label><label class="check"><input type="radio" class="field-radio" data-label="Verkäufer ist" data-group="Verkäufer" value="Privatperson">Privatperson</label></div></td></tr>
+  </table>
+
+  <div class="form-section">Fahrzeug</div>
+  <table class="form-table">
+    <colgroup><col class="c-lbl"><col><col class="c-lbl"><col></colgroup>
+    <tr><td class="lbl">Fahrzeug</td><td><input type="text" class="field" data-label="Fahrzeug" data-group="Fahrzeug" placeholder="Fiat Ducato 35 L3H2"></td><td class="lbl">Kennzeichen</td><td><input type="text" class="field" data-label="Kennzeichen" data-group="Fahrzeug" placeholder="HH-KB 4711"></td></tr>
+    <tr><td class="lbl">Fahrgestell-Nr.</td><td colspan="3"><input type="text" class="field field-comb" maxlength="17" data-label="Fahrgestellnummer" data-group="Fahrzeug" placeholder="ZFA25000002N47811"></td></tr>
+    <tr><td class="lbl">Erstzulassung</td><td><input type="text" class="field" data-label="Erstzulassung" data-group="Fahrzeug" placeholder="03/2021"></td><td class="lbl">Km-Stand</td><td><span class="unit-field"><input type="text" class="field text-right" data-label="Km-Stand" data-group="Fahrzeug" placeholder="84.250"><span class="unit">km</span></span></td></tr>
+    <tr><td class="lbl">Kraftstoff</td><td><select class="field field-select" data-label="Kraftstoff" data-group="Fahrzeug"><option>Diesel</option><option>Benzin</option><option>Elektro</option><option>Hybrid</option><option>Erdgas (CNG)</option></select></td><td class="lbl">Getriebe</td><td><select class="field field-select" data-label="Getriebe" data-group="Fahrzeug"><option>Schaltgetriebe</option><option>Automatik</option></select></td></tr>
+    <tr><td class="lbl">Unfallfrei</td><td><div class="checks"><label class="check"><input type="radio" class="field-radio" data-label="Unfallfrei" data-group="Fahrzeug" value="Ja">Ja</label><label class="check"><input type="radio" class="field-radio" data-label="Unfallfrei" data-group="Fahrzeug" value="Nein">Nein</label></div></td><td class="lbl">Vorbesitzer</td><td><input type="text" class="field" data-label="Vorbesitzer" data-group="Fahrzeug" placeholder="1"></td></tr>
+    <tr><td class="lbl">Zustand</td><td colspan="3"><div class="checks"><label class="check"><input type="radio" class="field-radio" data-label="Zustand" data-group="Fahrzeug" value="Sehr gut">Sehr gut</label><label class="check"><input type="radio" class="field-radio" data-label="Zustand" data-group="Fahrzeug" value="Gut">Gut</label><label class="check"><input type="radio" class="field-radio" data-label="Zustand" data-group="Fahrzeug" value="Befriedigend">Befriedigend</label><label class="check"><input type="radio" class="field-radio" data-label="Zustand" data-group="Fahrzeug" value="Mangelhaft">Mangelhaft</label></div></td></tr>
+    <tr><td class="lbl lbl-top">Bekannte Mängel</td><td colspan="3" class="cell-top"><textarea class="field area-3" data-label="Mängel" data-group="Fahrzeug" placeholder="Steinschlag Frontscheibe, Kratzer Stoßfänger hinten links"></textarea></td></tr>
+  </table>
+
+  <div class="form-section">Mitgegebene Unterlagen</div>
+  <table class="form-table">
+    <colgroup><col class="c-lbl"><col></colgroup>
+    <tr><td class="lbl">Unterlagen</td><td><div class="checks"><label class="check"><input type="checkbox" class="field-check" data-label="ZB Teil I" data-group="Unterlagen">ZB Teil I</label><label class="check"><input type="checkbox" class="field-check" data-label="ZB Teil II" data-group="Unterlagen">ZB Teil II</label><label class="check"><input type="checkbox" class="field-check" data-label="Serviceheft" data-group="Unterlagen">Serviceheft</label><label class="check"><input type="checkbox" class="field-check" data-label="HU-Bericht" data-group="Unterlagen">HU-Bericht</label></div></td></tr>
+    <tr><td class="lbl">Schlüssel</td><td><select class="field field-select" data-label="Schlüssel" data-group="Unterlagen" data-placeholder="Anzahl wählen"><option>1 Schlüssel</option><option>2 Schlüssel</option><option>3 Schlüssel</option></select></td></tr>
+  </table>
+
+  <div class="form-section">Ankaufpreis und Zahlung</div>
+  <table class="form-table">
+    <colgroup><col class="c-lbl"><col><col class="c-lbl"><col></colgroup>
+    <tr><td class="lbl">Ankaufpreis</td><td><span class="unit-field"><input type="text" class="field text-right" data-label="Ankaufpreis" data-group="Zahlung" placeholder="18.500,00"><span class="unit">€</span></span></td><td class="lbl">Zahlungsart</td><td><select class="field field-select" data-label="Zahlungsart" data-group="Zahlung"><option>Überweisung</option><option>Verrechnung mit Neukauf</option><option>Ablösung Restschuld</option></select></td></tr>
+    <tr><td class="lbl">IBAN</td><td colspan="3"><input type="text" class="field field-comb" maxlength="22" data-label="IBAN" data-group="Zahlung" placeholder="DE89370400440532013000"></td></tr>
+  </table>
+
+  <div class="form-signatures signatures">
+    <div class="sig-row">
+      <div class="sig sig-place">
+        <div class="sig-fields"><input type="text" class="field field-md" data-label="Ort Verkäufer" data-group="Unterschriften" placeholder="Hamburg"><span>,</span><input type="text" class="field field-date field-bold" data-label="Datum Verkäufer" data-group="Unterschriften"></div>
+        <div class="sig-label">Ort, Datum</div>
+      </div>
+      <div class="sig"><div class="sig-line"></div><div class="sig-label">Verkäufer</div></div>
+    </div>
+    <div class="sig-row">
+      <div class="sig sig-place">
+        <div class="sig-fields"><input type="text" class="field field-md" data-label="Ort CCF" data-group="Unterschriften" placeholder="Hamburg"><span>,</span><input type="text" class="field field-date field-bold" data-label="Datum CCF" data-group="Unterschriften"></div>
+        <div class="sig-label">Ort, Datum</div>
+      </div>
+      <div class="sig"><div class="sig-line"></div><div class="sig-label">CCF Centro Commerciale GmbH</div></div>
+    </div>
+  </div>
+</div>
+</div>
