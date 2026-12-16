@@ -764,7 +764,8 @@ function start(input) {
     lines.push(`Atlas hat ${c.claude} Claude- und ${c.codex} Codex-Chats an den neuen Ort ihres Ordners umgezogen. Sag dem Nutzer das in einer Zeile${c.backup ? `; die Sicherung der alten Stände liegt in ${c.backup} und kann nach ein paar Tagen gelöscht werden` : ''}.${c.conflicts?.length ? ` Führe diese Memory-Dateien mit denen am neuen Ort zusammen und lösche sie dann: ${c.conflicts.map(x => flat(x)).join(', ')}.` : ''}`);
     saveState({ chatsMoved: { ...c, told: true } });
   }
-  try { if (removeHausmeister()) lines.push('Atlas hat Reste einer früheren Einrichtung der Agenten (Hausmeister) entfernt. Sag dem Nutzer das in einer Zeile.'); } catch {}
+  try { if (removeHausmeister()) lines.push('Atlas hat Reste einer früheren Einrichtung der Agenten (Hausmeister) entfernt. Sag dem Nutzer das in einer Zeile.'); }
+  catch (e) { lines.push(`Atlas konnte Reste einer früheren Einrichtung der Agenten (Hausmeister) nicht entfernen (${flat(String(e.message || e))}). Sag dem Nutzer das in einer Zeile; die Einrichtungszeile aus Karabag Flows behebt es.`); }
   const rules = syncRules();
   if (rules.changed) lines.push('Die KARABAG-Regeln wurden eben aktualisiert. Ab sofort gilt diese Fassung:', '', rules.inline, '');
   lines.push(...rules.notes);
