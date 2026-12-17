@@ -9,6 +9,6 @@ Hole zuerst die Anleitung aus Karabag Flows: Werkzeug `agent_anleitung` mit agen
 
 Auf diesem Computer: `<Skill-Ordner>` ist der Ordner dieser SKILL.md; `<Agent-Ordner>` der Ordner zwei Ebenen darüber. Setz sie in Befehlen so ein.
 
-Fehlt das Werkzeug `agent_anleitung`, sag dem Nutzer in einer Zeile: In Claude unter Anpassungen → Konnektoren mit dem Firmenkonto bei Karabag Flows anmelden und eine neue Sitzung beginnen. Lehnt Karabag Flows ab, gib den Text wörtlich weiter.
+Fehlt das Werkzeug `agent_anleitung`, sag dem Nutzer in einer Zeile: In Claude unter Anpassungen → Konnektoren mit dem Firmenkonto bei Karabag Flows anmelden und einen neuen Chat beginnen. Lehnt Karabag Flows ab, gib den Text wörtlich weiter.
 
 Auftrag: $ARGUMENTS
