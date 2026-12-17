@@ -3,7 +3,7 @@
 The marketplace `karabag-agents` with Atlas, Finn, Vinci and Enzo for Claude (Chat, Cowork, Claude Code) and Codex.
 
 - **Claude:** claude.ai → Customize → Plugins → Add marketplace → `karabag-intern/karabag-agents`, then install the agents.
-- **Codex:** `codex plugin marketplace add karabag-intern/karabag-agents`.
+- **Codex:** in the Codex app, add the marketplace `karabag-intern/karabag-agents`, then install the agents.
 
 The plugins hold what runs on the computer: scripts, hooks, design frames, media, the company rules, templates and
 examples with placeholder data. They hold no agent instructions (skills and their references) and no confidential

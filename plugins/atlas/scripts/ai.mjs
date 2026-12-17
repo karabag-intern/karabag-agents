@@ -566,7 +566,7 @@ export function ready() {
   rows.push({ row: 'Konnektoren', probe: STANDARD.connectors.items, fix: STANDARD.connectors.fix });
   // The automation is alive where its hooks ran recently: start, and the save after an answer.
   const seen = loadState().hooks || {}, auto = [], last = {};
-  // Codex counts where it has Atlas from the marketplace (the setup line adds it).
+  // Codex counts where it has Atlas from the marketplace (the person adds it in the Codex app).
   const codexHooks = exists(path.join(HOME, '.codex', 'plugins', 'cache', 'karabag-agents', 'atlas'));
   const hosts = ['claude', ...(codexHooks ? ['codex'] : [])];
   for (const h of hosts) {
@@ -765,7 +765,7 @@ function start(input) {
     saveState({ chatsMoved: { ...c, told: true } });
   }
   try { if (removeHausmeister()) lines.push('Atlas hat Reste einer früheren Einrichtung der Agenten (Hausmeister) entfernt. Sag dem Nutzer das in einer Zeile.'); }
-  catch (e) { lines.push(`Atlas konnte Reste einer früheren Einrichtung der Agenten (Hausmeister) nicht entfernen (${flat(String(e.message || e))}). Sag dem Nutzer das in einer Zeile; die Einrichtungszeile aus Karabag Flows behebt es.`); }
+  catch (e) { lines.push(`Atlas konnte Reste einer früheren Einrichtung der Agenten (Hausmeister) nicht entfernen (${flat(String(e.message || e))}). Sag dem Nutzer das in einer Zeile: ${CONTACT}`); }
   const rules = syncRules();
   if (rules.changed) lines.push('Die KARABAG-Regeln wurden eben aktualisiert. Ab sofort gilt diese Fassung:', '', rules.inline, '');
   lines.push(...rules.notes);
