@@ -86,7 +86,7 @@
       {
         "id": "atlas",
         "name": "Atlas",
-        "version": "3.2.1",
+        "version": "3.2.2",
         "role": "Verwaltung: prüft, ob alles bereit ist, richtet den Ordner karabag-ai ein und hält ihn in Ordnung, bringt die Firmenregeln mit, legt Ergebnisse dort ab und sichert sie, und nimmt Meldungen zu allen Agenten entgegen.",
         "audience": "alle",
         "commands": [

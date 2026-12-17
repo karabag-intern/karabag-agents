@@ -8,7 +8,7 @@
     {
       "name": "atlas",
       "description": "Verwaltung: prüft, ob alles bereit ist, richtet den Ordner karabag-ai ein und hält ihn in Ordnung, bringt die Firmenregeln mit, legt Ergebnisse dort ab und sichert sie, und nimmt Meldungen zu allen Agenten entgegen.",
-      "version": "3.2.1",
+      "version": "3.2.2",
       "source": "./plugins/atlas"
     },
     {
